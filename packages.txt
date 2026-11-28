@@ -1,2 +1,1 @@
-# Liste des packages système pour Streamlit Cloud
-# (Ajoutez si nécessaire des dépendances système)
+
