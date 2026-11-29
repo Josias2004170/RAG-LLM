@@ -27,22 +27,19 @@ _ollama = ollama.Client(host=OLLAMA_HOST, timeout=OLLAMA_TIMEOUT)
 
 
 def build_prompt(question, context):
-    # Public visé : migrants et réfugiés dans l'Union européenne.
-    # Consigne en français : en anglais, Llama 3 répondait en anglais
-    # à 18 questions françaises sur 20, malgré la demande.
-    return f"""Tu es un assistant qui aide les migrants et les réfugiés à comprendre
-leurs droits et leurs démarches dans l'Union européenne.
-Réponds uniquement à partir du contexte, en français, avec des mots simples
-et respectueux, et explique les termes juridiques. Si le contexte ne suffit
-pas, dis que l'information n'est pas disponible dans les documents.
-Ne fais aucune supposition sur la nationalité, la religion ou l'origine
-de la personne.
+    return f"""You help migrants and refugees understand their rights and procedures
+in the European Union.
+IMPORTANT: Write the entire answer in French (français) only. Never answer in English.
+Use only the context below. If it does not contain the answer, say:
+"L'information n'est pas disponible dans les documents."
+Use simple, respectful French and explain legal terms. Do not make assumptions
+about the person's nationality, religion, or origin.
 
-Contexte : {context}
+Context: {context}
 
-Question : {question}
+Question: {question}
 
-Réponse (en français) :"""
+Answer in French:"""
 
 
 @lru_cache(maxsize=1)
