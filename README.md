@@ -99,7 +99,7 @@ Cette application est prête pour le déploiement sur Streamlit Cloud.
    Dans les paramètres de votre application sur Streamlit Cloud, ajoutez :
    - `OLLAMA_HOST` : URL du serveur Ollama (si utilisé)
    - `OLLAMA_TIMEOUT` : Timeout en secondes (défaut: 300)
-   - `DEFAULT_MODEL` : Modèle par défaut (défaut: flan-t5-small)
+   - `DEFAULT_MODEL` : Modèle par défaut (défaut: google/flan-t5-small)
 
 4. **Déployer**
    - Cliquez sur "Deploy"
@@ -122,8 +122,8 @@ Cette application est prête pour le déploiement sur Streamlit Cloud.
 
 - `OLLAMA_HOST` : Hôte du serveur Ollama (défaut: http://localhost:11434)
 - `OLLAMA_TIMEOUT` : Timeout Ollama en secondes (défaut: 300)
-- `DEFAULT_MODEL` : Modèle LLM par défaut (défaut: flan-t5-small)
-- `LLAMA_MODEL` : Modèle Llama 3 (défaut: llama3:8b)
+- `DEFAULT_MODEL` : Modèle LLM par défaut (défaut: google/flan-t5-small)
+- `LLAMA_MODEL` : Modèle Llama 3 (défaut: llama3.2:3b)
 - `EMBEDDING_MODEL` : Modèle d'embeddings (défaut: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
 
 ## Avertissement

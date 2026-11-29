@@ -32,10 +32,10 @@ NO_INFO_ANSWER = "L'information n'est pas disponible dans les documents."
 
 # Configuration LLM
 FLAN_MODEL = "google/flan-t5-small"
-LLAMA_MODEL = os.getenv("LLAMA_MODEL", "llama3:8b")
-LLAMA_LIGHT_MODEL = os.getenv("LLAMA_LIGHT_MODEL", "llama3:8b")
+LLAMA_MODEL = os.getenv("LLAMA_MODEL", "llama3.2:3b")
+LLAMA_LIGHT_MODEL = os.getenv("LLAMA_LIGHT_MODEL", LLAMA_MODEL)
 DEFAULT_MODEL = os.getenv("DEFAULT_MODEL", FLAN_MODEL)
-MODELS = [FLAN_MODEL, LLAMA_MODEL, LLAMA_LIGHT_MODEL]
+MODELS = list(dict.fromkeys([FLAN_MODEL, LLAMA_MODEL, LLAMA_LIGHT_MODEL]))
 
 MAX_INPUT_TOKENS = 512
 MAX_NEW_TOKENS = 150

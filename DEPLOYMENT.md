@@ -43,24 +43,15 @@ git push -u origin main
    - **Main file path** : app.py
 6. Cliquez sur "Deploy"
 
-### 4. Configurer les variables d'environnement
+### 4. Configuration du modèle
 
-Dans les paramètres de votre application sur Streamlit Cloud (Settings > Secrets), ajoutez :
+Pour ce déploiement sans Ollama, aucune configuration de modèle n'est requise :
+l'application utilise par défaut `google/flan-t5-small`. Ne définissez pas
+`DEFAULT_MODEL` sur un modèle Ollama et n'ajoutez pas `OLLAMA_HOST`.
 
-```toml
-# Ollama configuration (optionnel)
-OLLAMA_HOST = "http://localhost:11434"
-OLLAMA_TIMEOUT = "300"
-
-# Model configuration
-DEFAULT_MODEL = "flan-t5-small"
-LLAMA_MODEL = "llama3:8b"
-
-# Embedding model (optionnel)
-EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-```
-
-**Note importante :** Pour utiliser Llama 3 en production, vous devez avoir un serveur Ollama accessible. Pour une version Cloud sans dépendance locale, utilisez le modèle `flan-t5-small` par défaut.
+**Note importante :** Ollama installé sur votre PC n'est pas accessible depuis
+Streamlit Cloud. Pour utiliser un modèle Ollama dans le Cloud, il faut un serveur
+Ollama distant accessible depuis Streamlit Cloud et configurer `OLLAMA_HOST`.
 
 ### 5. Gérer les fichiers de données
 
@@ -100,10 +91,9 @@ Assurez-vous que `requirements.txt` est à jour et que toutes les dépendances s
 
 ### Erreur : Ollama non disponible
 
-En environnement Cloud, Ollama n'est généralement pas disponible. Utilisez le modèle `flan-t5-small` en définissant :
-```toml
-DEFAULT_MODEL = "flan-t5-small"
-```
+En environnement Cloud, Ollama n'est pas nécessaire si l'application utilise
+`google/flan-t5-small`, son modèle par défaut. Pour utiliser Ollama, vérifiez que
+`OLLAMA_HOST` pointe vers un serveur distant accessible.
 
 ### Erreur : Fichiers manquants
 
